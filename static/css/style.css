@@ -1,0 +1,199 @@
+/* ============================================================
+   Online Shopping Cart System - custom styles
+   Modern, clean, professional ecommerce theme on Bootstrap 5.
+   Fully responsive: mobile-first, no horizontal overflow.
+   ============================================================ */
+
+:root {
+    --brand-primary: #2563eb;
+    --brand-primary-dark: #1d4ed8;
+    --brand-dark: #0f172a;
+    --brand-accent: #16a34a;
+    --brand-muted: #64748b;
+    --surface: #f4f6fb;
+    --card-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+    --card-shadow-hover: 0 14px 32px rgba(15, 23, 42, 0.14);
+    --radius: .85rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    background-color: var(--surface);
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: #1f2a3d;
+    line-height: 1.55;
+    /* prevent any child from causing horizontal scroll */
+    overflow-x: hidden;
+}
+
+img, svg, video { max-width: 100%; height: auto; }
+
+/* long strings (emails, names, URLs) shouldn't break layout */
+.text-break-any { overflow-wrap: anywhere; word-break: break-word; }
+
+.container, .container-fluid { padding-left: clamp(.75rem, 3vw, 1.25rem); padding-right: clamp(.75rem, 3vw, 1.25rem); }
+
+/* ---------- Navbar ---------- */
+.navbar { padding-top: .55rem; padding-bottom: .55rem; }
+.navbar-brand { letter-spacing: .3px; font-size: 1.2rem; }
+.navbar .nav-link { font-weight: 500; padding: .5rem .75rem; }
+.cart-btn { position: relative; padding: .45rem .7rem; border-radius: .5rem; }
+.cart-badge { font-size: .62rem; min-width: 1.1rem; }
+
+/* ---------- Hero ---------- */
+.hero { border-bottom: 1px solid rgba(255, 255, 255, .12); }
+.hero .lead { color: rgba(255, 255, 255, .88); }
+.hero-icon { font-size: clamp(5rem, 18vw, 9rem); opacity: .35; }
+.hero-img { max-width: 100%; height: auto; border-radius: var(--radius); aspect-ratio: 16 / 10; object-fit: cover; }
+.hero .display-4 { font-size: clamp(1.9rem, 5.5vw, 3rem); line-height: 1.15; }
+
+/* ---------- Product cards ---------- */
+.product-card {
+    transition: transform .18s ease, box-shadow .18s ease;
+    border: 1px solid #e6ebf2;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #fff;
+    height: 100%;
+}
+.product-card:hover { transform: translateY(-5px); box-shadow: var(--card-shadow-hover); }
+.product-image {
+    height: clamp(170px, 22vw, 210px);
+    object-fit: contain;
+    background: #fff;
+    padding: 1rem;
+    width: 100%;
+}
+.product-image-link { display: block; }
+.product-card .card-title { font-size: clamp(1rem, 2.5vw, 1.1rem); }
+.price-tag { font-weight: 700; color: var(--brand-dark); font-size: clamp(1.05rem, 2.5vw, 1.2rem); }
+
+/* ---------- Buttons ---------- */
+.btn { border-radius: .55rem; font-weight: 500; }
+.btn-success { background-color: var(--brand-accent); border-color: var(--brand-accent); }
+.btn-success:hover { background-color: #15803d; border-color: #15803d; }
+/* comfortable tap targets on touch screens */
+@media (max-width: 575.98px) {
+    .btn { padding-top: .5rem; padding-bottom: .5rem; }
+    .btn-lg { padding-top: .65rem; padding-bottom: .65rem; }
+}
+
+/* ---------- Cards ---------- */
+.card { border-radius: var(--radius); border: 1px solid #e6ebf2; min-width: 0; max-width: 100%; }
+.card > .table-responsive { margin: 0; }
+.card-body { min-width: 0; }
+
+/* ---------- Cart ---------- */
+.cart-thumb { width: 56px; height: 56px; object-fit: contain; background: #fff; border: 1px solid #e6ebf2; border-radius: .5rem; }
+.qty-input { width: 64px; }
+.order-summary { border: 1px solid #e6ebf2; border-radius: var(--radius); }
+.order-summary .sticky-top { top: 1rem; }
+
+/* keep tables readable; scroll inside their own box on small screens */
+.table-responsive { -webkit-overflow-scrolling: touch; max-width: 100%; min-width: 0; overflow-x: auto; }
+/* never let a wide table push the page body sideways */
+main { overflow-x: hidden; }
+
+/* ---------- Admin stat cards ---------- */
+.stat-card { border-radius: var(--radius); }
+.stat-card .stat-icon { width: 48px; height: 48px; border-radius: .65rem; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: .75rem; }
+.stat-label { color: #6b7a90; font-size: .85rem; font-weight: 500; }
+.stat-value { font-size: clamp(1.4rem, 4vw, 1.9rem); font-weight: 700; color: var(--brand-dark); }
+
+/* ---------- Tables ---------- */
+.table > :not(caption) > * > * { vertical-align: middle; }
+
+/* ---------- Alerts ---------- */
+.alert { border-radius: .7rem; }
+
+/* ---------- Footer ---------- */
+footer { font-size: .95rem; }
+.footer-link { color: rgba(255, 255, 255, .75); text-decoration: none; }
+.footer-link:hover { color: #fff; }
+
+/* Credit strip: larger + dark */
+.footer-credit {
+    background: #020617;
+    color: #e2e8f0;
+    text-align: center;
+    padding: 1.1rem 1rem;
+    font-size: clamp(1.05rem, 3vw, 1.25rem);
+    font-weight: 500;
+    letter-spacing: .2px;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+}
+.footer-credit strong { color: #fff; font-weight: 700; }
+
+/* ---------- Forms ---------- */
+.form-control, .form-select { border-radius: .5rem; }
+.form-control:focus, .form-select:focus { border-color: var(--brand-primary); box-shadow: 0 0 0 .2rem rgba(37, 99, 235, .18); }
+
+/* ============================ RESPONSIVE ============================ */
+
+/* Tablets */
+@media (max-width: 991.98px) {
+    .hero { text-align: center; }
+    .order-summary.sticky-top { position: static; }
+}
+
+/* Phones */
+@media (max-width: 575.98px) {
+    .hero { padding-top: 2rem !important; padding-bottom: 2rem !important; }
+    .product-image { height: 180px; padding: .75rem; }
+    .cart-thumb { width: 46px; height: 46px; }
+    .stat-value { font-size: 1.5rem; }
+
+    /* stack full-width action buttons in admin headers etc. */
+    .d-flex.flex-wrap.gap-2 > .btn { flex: 1 1 auto; }
+
+    /* make order/cart tables easier to read when scrolled */
+    .table { font-size: .9rem; }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+    .navbar-brand { font-size: 1.05rem; }
+    .cart-badge { display: none; }
+}
+
+/* ============================ DARK HOME PAGE ============================ */
+.home-dark { background: #0b1220; color: #e2e8f0; }
+.home-dark main { background: transparent; }
+
+/* feature strip */
+.feature-strip { background: #0f172a; border-top: 1px solid rgba(255,255,255,.06); border-bottom: 1px solid rgba(255,255,255,.06); padding: 1.1rem 0; }
+.feature-strip i { display: block; font-size: 1.4rem; color: var(--brand-primary); margin-bottom: .25rem; }
+.feature-strip span { color: #cbd5e1; font-weight: 500; font-size: .92rem; }
+.home-dark .feature-strip { background: #0f172a; }
+
+/* product cards in dark */
+.home-dark .product-card { background: #111a2e; border-color: #1e2a44; box-shadow: 0 8px 24px rgba(0,0,0,.35); color: #e2e8f0; }
+.home-dark .product-card:hover { box-shadow: 0 16px 40px rgba(0,0,0,.5); border-color: var(--brand-primary); }
+.home-dark .product-card .card-title a { color: #f1f5f9; }
+.home-dark .product-card .card-title a:hover { color: #93c5fd; }
+.home-dark .product-card .card-text { color: #94a3b8; }
+.home-dark .product-image { background: #ffffff; }
+.home-dark .price-tag { color: #fff; }
+
+/* headings + muted text */
+.home-dark h2 { color: #f1f5f9; }
+.home-dark .text-muted, .home-dark .text-muted-light { color: #94a3b8 !important; }
+
+/* search box */
+.home-dark .input-group-text { background: #111a2e; border-color: #1e2a44; color: #94a3b8; }
+.home-dark .form-control { background: #111a2e; border-color: #1e2a44; color: #e2e8f0; }
+.home-dark .form-control::placeholder { color: #64748b; }
+.home-dark .form-control:focus { background: #111a2e; color: #e2e8f0; border-color: var(--brand-primary); }
+.home-dark .btn-outline-secondary { color: #cbd5e1; border-color: #1e2a44; }
+.home-dark .btn-outline-secondary:hover { background: #1e2a44; color: #fff; }
+.home-dark .btn-outline-light { color: #e2e8f0; border-color: #334155; }
+
+/* badges on cards readable in dark */
+.home-dark .badge.bg-success-subtle { background: rgba(22,163,74,.18) !important; color: #86efac !important; }
+.home-dark .badge.bg-danger-subtle { background: rgba(239,68,68,.18) !important; color: #fca5a5 !important; }
+
+/* empty-state */
+.home-dark .bi-search { color: #475569; }

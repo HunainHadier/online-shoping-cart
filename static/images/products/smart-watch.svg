@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-label="Smart Watch">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="138" r="86" fill="rgba(255,255,255,0.16)"/>
+  <circle cx="200" cy="138" r="70" fill="rgba(255,255,255,0.10)"/>
+  
+      <rect x="150" y="96" width="100" height="108" rx="18" fill="#fff"/>
+      <rect x="174" y="80" width="52" height="17" rx="4" fill="#fff"/>
+      <rect x="174" y="203" width="52" height="17" rx="4" fill="#fff"/>
+      <circle cx="200" cy="150" r="33" fill="#2563eb"/>
+      <line x1="200" y1="150" x2="200" y2="129" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="200" y1="150" x2="217" y2="150" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="200" cy="150" r="3" fill="#fff"/>
+  <text x="200" y="262" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="600" fill="#ffffff">Smart Watch</text>
+</svg>

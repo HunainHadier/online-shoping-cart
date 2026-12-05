@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Checkout - {{ shop_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="fw-bold mb-4"><i class="bi bi-bag-check me-2"></i>Checkout</h1>
+
+    <form method="post" action="{{ url_for('checkout') }}" novalidate>
+        <div class="row g-4">
+            <!-- Customer details -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h2 class="h5 card-title mb-3">Customer details</h2>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="name">Customer name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="name" name="name" required maxlength="150"
+                                   value="{{ form.get('name','') if form else '' }}" placeholder="Full name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="email">Email address <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="email" name="email" required maxlength="255"
+                                   value="{{ form.get('email','') if form else '' }}" placeholder="you@example.com">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="phone">Phone number <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" id="phone" name="phone" required maxlength="25"
+                                   value="{{ form.get('phone','') if form else '' }}" placeholder="e.g. +1 555 123 4567">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="address">Delivery address <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="address" name="address" required minlength="5" maxlength="1000"
+                                      rows="3" placeholder="Street, city, postcode">{{ form.get('address','') if form else '' }}</textarea>
+                        </div>
+
+                        <div class="p-3 rounded bg-light">
+                            <h3 class="h6"><i class="bi bi-cash-coin me-1"></i>Payment method</h3>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment_method" id="cod" value="Cash on Delivery" checked disabled>
+                                <label class="form-check-label" for="cod">Cash on Delivery</label>
+                            </div>
+                            <p class="small text-muted mb-0 mt-1">Pay with cash when your order is delivered. No online payment required.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order summary -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm order-summary sticky-top" style="top: 1rem;">
+                    <div class="card-body">
+                        <h2 class="h5 card-title mb-3">Order summary</h2>
+                        <ul class="list-group list-group-flush mb-3">
+                            {% for line in items %}
+                            <li class="list-group-item d-flex justify-content-between align-items-start px-0">
+                                <div>
+                                    <div class="fw-semibold">{{ line.product.name }}</div>
+                                    <div class="small text-muted">${{ line.product.price|money }} × {{ line.quantity }}</div>
+                                </div>
+                                <span class="fw-semibold">${{ line.subtotal|money }}</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+
+                        <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><span>${{ total|money }}</span></div>
+                        <div class="d-flex justify-content-between mb-2"><span>Shipping</span><span class="text-success">Free</span></div>
+                        <div class="d-flex justify-content-between mb-2"><span>Payment</span><span>{{ payment_method }}</span></div>
+                        <hr>
+                        <div class="d-flex justify-content-between fs-5 fw-bold"><span>Total amount</span><span>${{ total|money }}</span></div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100 mt-3">
+                            <i class="bi bi-check-circle me-1"></i>Place order
+                        </button>
+                        <a href="{{ url_for('cart_view') }}" class="btn btn-outline-secondary w-100 mt-2">Back to cart</a>
+                        <p class="small text-muted text-center mt-2 mb-0"><span class="text-danger">*</span> Required fields</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

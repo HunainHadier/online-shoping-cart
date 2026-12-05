@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} - {{ shop_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card shadow-sm">
+                <img src="{{ product.image_url }}" class="img-fluid rounded" alt="{{ product.name }}"
+                     onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/placeholder.svg') }}';">
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <h1 class="fw-bold">{{ product.name }}</h1>
+            <p class="h3 price-tag mb-3">${{ product.price|money }}</p>
+
+            {% if product.in_stock %}
+                <p class="text-success"><i class="bi bi-check-circle me-1"></i>{{ product.stock_quantity }} in stock</p>
+            {% else %}
+                <p class="text-danger"><i class="bi bi-x-circle me-1"></i>Out of stock</p>
+            {% endif %}
+
+            <p class="lead text-muted">{{ product.description }}</p>
+
+            <form method="post" action="{{ url_for('cart_add', product_id=product.id) }}" class="row g-2 align-items-end mt-3" style="max-width: 420px;">
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <div class="col-auto">
+                    <label class="form-label" for="qty">Quantity</label>
+                    <input type="number" class="form-control" id="qty" name="quantity" value="1" min="1"
+                           max="{{ product.stock_quantity if product.in_stock else 1 }}" step="1" required
+                           {% if not product.in_stock %}disabled{% endif %}>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary btn-lg" {% if not product.in_stock %}disabled{% endif %}>
+                        <i class="bi bi-cart-plus me-1"></i>Add to Cart
+                    </button>
+                </div>
+            </form>
+
+            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary mt-3"><i class="bi bi-arrow-left me-1"></i>Back to products</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

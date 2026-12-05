@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}{{ shop_name }} - Modern Online Shopping{% endblock %}
+{% block body_class %}home-dark{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero bg-primary text-light py-5">
+    <div class="container py-3">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="badge bg-light text-primary mb-3 px-3 py-2"><i class="bi bi-truck me-1"></i>Cash on Delivery</span>
+                <h1 class="display-4 fw-bold">Shop smart, delivered to your door</h1>
+                <p class="lead text-light-emphasis-hero mb-4">
+                    Discover quality products at great prices. Add to your cart and check out in seconds — no payment up front.
+                </p>
+                <a href="#products" class="btn btn-light btn-lg fw-semibold me-2"><i class="bi bi-bag me-1"></i>Browse products</a>
+                <a href="{{ url_for('cart_view') }}" class="btn btn-outline-light btn-lg"><i class="bi bi-cart3 me-1"></i>View cart</a>
+            </div>
+            <div class="col-lg-5 text-center">
+                <img src="{{ url_for('static', filename='images/hero.jpg') }}"
+                     class="hero-img shadow-lg" alt="Shopping for premium products"
+                     onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/placeholder.svg') }}';">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Feature strip -->
+<section class="feature-strip">
+    <div class="container">
+        <div class="row g-3 text-center">
+            <div class="col-6 col-lg-3"><i class="bi bi-truck"></i><span>Cash on Delivery</span></div>
+            <div class="col-6 col-lg-3"><i class="bi bi-shield-check"></i><span>Secure checkout</span></div>
+            <div class="col-6 col-lg-3"><i class="bi bi-arrow-counterclockwise"></i><span>Easy returns</span></div>
+            <div class="col-6 col-lg-3"><i class="bi bi-headset"></i><span>Friendly support</span></div>
+        </div>
+    </div>
+</section>
+
+<div class="container py-4" id="products">
+    <!-- Search -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <form class="d-flex" method="get" action="{{ url_for('index') }}" role="search">
+                <div class="input-group input-group-lg shadow-sm">
+                    <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                    <input type="search" class="form-control" name="q" value="{{ query }}"
+                           placeholder="Search products by name..." aria-label="Search products by name"
+                           maxlength="200">
+                    <button class="btn btn-primary" type="submit">Search</button>
+                    {% if query %}
+                    <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Clear</a>
+                    {% endif %}
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 mb-0 fw-bold">Available products</h2>
+        {% if query %}
+        <span class="text-muted-light">Results for “{{ query }}”</span>
+        {% endif %}
+    </div>
+
+    {% if products %}
+    <div class="row g-4">
+        {% for product in products %}
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <div class="card product-card h-100 shadow-sm">
+                <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-image-link">
+                    <img src="{{ product.image_url }}" class="card-img-top product-image" alt="{{ product.name }}" loading="lazy"
+                         onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/placeholder.svg') }}';">
+                </a>
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title h5">
+                        <a class="text-decoration-none text-dark" href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a>
+                    </h3>
+                    <p class="card-text text-muted small flex-grow-1">{{ (product.description or '')[:120] }}{% if product.description and product.description|length > 120 %}…{% endif %}</p>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="price-tag">${{ product.price|money }}</span>
+                        {% if product.in_stock %}
+                            <span class="badge bg-success-subtle text-success-emphasis">{{ product.stock_quantity }} in stock</span>
+                        {% else %}
+                            <span class="badge bg-danger-subtle text-danger-emphasis">Out of stock</span>
+                        {% endif %}
+                    </div>
+                    <form method="post" action="{{ url_for('cart_add', product_id=product.id) }}" class="mt-auto">
+                        <input type="hidden" name="quantity" value="1">
+                        <input type="hidden" name="next" value="{{ request.full_path }}">
+                        <button type="submit" class="btn btn-primary w-100" {% if not product.in_stock %}disabled{% endif %}>
+                            <i class="bi bi-cart-plus me-1"></i>
+                            {% if product.in_stock %}Add to Cart{% else %}Out of stock{% endif %}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-search display-1"></i>
+        <h3 class="mt-3">No products found</h3>
+        <p>{% if query %}Try a different search term.{% else %}No products are available yet.{% endif %}</p>
+        {% if query %}<a class="btn btn-outline-light" href="{{ url_for('index') }}">View all products</a>{% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

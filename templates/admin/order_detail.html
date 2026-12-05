@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Order {{ order.order_number }} - {{ shop_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('admin_orders') }}">Manage orders</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ order.order_number }}</li>
+        </ol>
+    </nav>
+
+    <h1 class="fw-bold mb-3"><i class="bi bi-receipt me-2"></i>Order {{ order.order_number }}</h1>
+
+    {% set badge = {'Pending':'warning','Processing':'primary','Delivered':'success','Cancelled':'danger'}.get(order.status,'secondary') %}
+
+    <!-- Status update -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <span class="d-block text-muted small mb-1">Current status</span>
+                    <span class="badge bg-{{ badge }} fs-6">{{ order.status }}</span>
+                </div>
+                <div class="col-md-8">
+                    <form method="post" action="{{ url_for('admin_order_status', order_id=order.id) }}" class="row g-2 align-items-end">
+                        <div class="col-sm-7 col-md-6">
+                            <label class="form-label" for="status">Update order status</label>
+                            <select class="form-select" id="status" name="status">
+                                {% for s in order_statuses %}
+                                <option value="{{ s }}" {{ 'selected' if order.status == s else '' }}>{{ s }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-sm-5 col-md-4">
+                            <button type="submit" class="btn btn-primary w-100"><i class="bi bi-arrow-repeat me-1"></i>Update status</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            {% if order.status == 'Cancelled' %}
+            <p class="small text-muted mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>Cancelled orders have had their stock restored.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    {% include "_order_details.html" %}
+
+    <a href="{{ url_for('admin_orders') }}" class="btn btn-outline-secondary mt-3"><i class="bi bi-arrow-left me-1"></i>Back to orders</a>
+</div>
+{% endblock %}

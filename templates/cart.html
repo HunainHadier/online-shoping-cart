@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Your Cart - {{ shop_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="fw-bold mb-4"><i class="bi bi-cart3 me-2"></i>Your shopping cart</h1>
+
+    {% if items %}
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col">Product</th>
+                                <th scope="col" class="text-end">Price</th>
+                                <th scope="col" class="text-center">Quantity</th>
+                                <th scope="col" class="text-end">Subtotal</th>
+                                <th scope="col" class="text-center">Remove</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for line in items %}
+                            {% set p = line.product %}
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="{{ p.image_url }}" alt="{{ p.name }}" class="cart-thumb rounded"
+                                             onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/placeholder.svg') }}';">
+                                        <div>
+                                            <a class="text-decoration-none fw-semibold" href="{{ url_for('product_detail', product_id=p.id) }}">{{ p.name }}</a>
+                                            <div class="small text-muted">{{ p.stock_quantity }} in stock</div>
+                                            {% if line.exceeds_stock %}
+                                                <div class="small text-danger"><i class="bi bi-exclamation-triangle me-1"></i>Only {{ line.available }} available</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-end">${{ p.price|money }}</td>
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center align-items-center gap-1">
+                                        <form method="post" action="{{ url_for('cart_decrease', product_id=p.id) }}" class="m-0">
+                                            <button type="submit" class="btn btn-outline-secondary btn-sm" aria-label="Decrease quantity of {{ p.name }}">
+                                                <i class="bi bi-dash"></i>
+                                            </button>
+                                        </form>
+                                        <form method="post" action="{{ url_for('cart_update', product_id=p.id) }}" class="m-0 d-flex gap-1">
+                                            <input type="number" name="quantity" value="{{ line.quantity }}" min="1"
+                                                   max="{{ line.available }}" step="1"
+                                                   class="form-control form-control-sm text-center qty-input"
+                                                   aria-label="Quantity of {{ p.name }}" required>
+                                            <button type="submit" class="btn btn-outline-primary btn-sm" title="Update quantity">
+                                                <i class="bi bi-arrow-repeat"></i><span class="visually-hidden">Update</span>
+                                            </button>
+                                        </form>
+                                        <form method="post" action="{{ url_for('cart_increase', product_id=p.id) }}" class="m-0">
+                                            <button type="submit" class="btn btn-outline-secondary btn-sm" aria-label="Increase quantity of {{ p.name }}"
+                                                    {% if line.quantity >= line.available %}disabled{% endif %}>
+                                                <i class="bi bi-plus"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                                <td class="text-end fw-semibold">${{ line.subtotal|money }}</td>
+                                <td class="text-center">
+                                    <form method="post" action="{{ url_for('cart_remove', product_id=p.id) }}" class="m-0"
+                                          onsubmit="return confirm('Remove this item from your cart?');">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm" title="Remove" aria-label="Remove {{ p.name }}">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-3">
+                <a href="{{ url_for('index') }}" class="btn btn-outline-primary"><i class="bi bi-arrow-left me-1"></i>Continue shopping</a>
+                <form method="post" action="{{ url_for('cart_clear') }}" class="m-0" onsubmit="return confirm('Clear your whole cart?');">
+                    <button type="submit" class="btn btn-outline-danger"><i class="bi bi-x-circle me-1"></i>Clear cart</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm order-summary">
+                <div class="card-body">
+                    <h2 class="h5 card-title">Order summary</h2>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Items</span><span>{{ items|length }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal</span><span>${{ total|money }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Shipping</span><span class="text-success">Free</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Payment</span><span>Cash on Delivery</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between fs-5 fw-bold">
+                        <span>Total</span><span>${{ total|money }}</span>
+                    </div>
+                    {% set has_issue = items | selectattr('exceeds_stock') | list | length > 0 %}
+                    <a href="{{ url_for('checkout') }}"
+                       class="btn btn-success btn-lg w-100 mt-3 {{ 'disabled' if has_issue else '' }}"
+                       {% if has_issue %}aria-disabled="true"{% endif %}>
+                        <i class="bi bi-credit-card me-1"></i>Proceed to checkout
+                    </a>
+                    {% if has_issue %}
+                    <p class="small text-danger mt-2 mb-0">Reduce quantities to available stock before checking out.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-cart-x display-1 text-muted"></i>
+        <h3 class="mt-3">Your cart is empty</h3>
+        <p class="text-muted">Add some products to get started.</p>
+        <a href="{{ url_for('index') }}" class="btn btn-primary"><i class="bi bi-bag me-1"></i>Browse products</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

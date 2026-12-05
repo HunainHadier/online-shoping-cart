@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-label="Mechanical Keyboard">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="138" r="86" fill="rgba(255,255,255,0.16)"/>
+  <circle cx="200" cy="138" r="70" fill="rgba(255,255,255,0.10)"/>
+  
+      <rect x="100" y="112" width="200" height="86" rx="12" fill="#fff"/>
+      <g fill="#10b981"><rect x="112" y="124" width="12" height="12" rx="2"/><rect x="130" y="124" width="12" height="12" rx="2"/><rect x="148" y="124" width="12" height="12" rx="2"/><rect x="166" y="124" width="12" height="12" rx="2"/><rect x="184" y="124" width="12" height="12" rx="2"/><rect x="202" y="124" width="12" height="12" rx="2"/><rect x="220" y="124" width="12" height="12" rx="2"/><rect x="238" y="124" width="12" height="12" rx="2"/><rect x="256" y="124" width="12" height="12" rx="2"/><rect x="274" y="124" width="12" height="12" rx="2"/><rect x="118" y="144" width="12" height="12" rx="2"/><rect x="136" y="144" width="12" height="12" rx="2"/><rect x="154" y="144" width="12" height="12" rx="2"/><rect x="172" y="144" width="12" height="12" rx="2"/><rect x="190" y="144" width="12" height="12" rx="2"/><rect x="208" y="144" width="12" height="12" rx="2"/><rect x="226" y="144" width="12" height="12" rx="2"/><rect x="244" y="144" width="12" height="12" rx="2"/><rect x="262" y="144" width="12" height="12" rx="2"/><rect x="120" y="164" width="50" height="12" rx="2"/><rect x="178" y="164" width="104" height="12" rx="2"/></g>
+  <text x="200" y="262" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="600" fill="#ffffff">Mechanical Keyboard</text>
+</svg>

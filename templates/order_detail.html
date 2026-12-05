@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Order {{ order.order_number }} - {{ shop_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('orders') }}">Order history</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ order.order_number }}</li>
+        </ol>
+    </nav>
+    <h1 class="fw-bold mb-3"><i class="bi bi-receipt me-2"></i>Order {{ order.order_number }}</h1>
+    {% include "_order_details.html" %}
+    <a href="{{ url_for('orders') }}" class="btn btn-outline-secondary mt-3"><i class="bi bi-arrow-left me-1"></i>Back to orders</a>
+</div>
+{% endblock %}

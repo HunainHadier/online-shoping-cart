@@ -1,0 +1,54 @@
+{% set status = order.status %}
+{% set badge = {'Pending':'warning','Processing':'primary','Delivered':'success','Cancelled':'danger'}.get(status,'secondary') %}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <h2 class="h6 text-muted">Order</h2>
+                <p class="mb-1"><strong>Number:</strong> {{ order.order_number }}</p>
+                <p class="mb-1"><strong>Date:</strong> {{ order.order_date.strftime('%Y-%m-%d %H:%M') if order.order_date else '' }}</p>
+                <p class="mb-1"><strong>Status:</strong> <span class="badge bg-{{ badge }}">{{ status }}</span></p>
+                <p class="mb-1"><strong>Payment:</strong> {{ order.payment_method }}</p>
+            </div>
+            <div class="col-md-6">
+                <h2 class="h6 text-muted">Customer</h2>
+                {% if order.customer %}
+                <p class="mb-1"><strong>Name:</strong> {{ order.customer.name }}</p>
+                <p class="mb-1"><strong>Email:</strong> {{ order.customer.email }}</p>
+                <p class="mb-1"><strong>Phone:</strong> {{ order.customer.phone }}</p>
+                <p class="mb-1"><strong>Address:</strong> {{ order.customer.address }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">Product</th>
+                        <th scope="col" class="text-end">Unit price</th>
+                        <th scope="col" class="text-center">Quantity</th>
+                        <th scope="col" class="text-end">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order.items %}
+                    <tr>
+                        <td>{{ item.product_name }}</td>
+                        <td class="text-end">${{ item.unit_price|money }}</td>
+                        <td class="text-center">{{ item.quantity }}</td>
+                        <td class="text-end">${{ item.subtotal|money }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr class="table-light fw-bold">
+                        <td colspan="3" class="text-end">Total amount</td>
+                        <td class="text-end">${{ order.total_amount|money }}</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>

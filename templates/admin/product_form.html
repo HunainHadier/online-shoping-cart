@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit product' if mode == 'edit' else 'Add product' }} - {{ shop_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 760px;">
+    <h1 class="fw-bold mb-4">
+        <i class="bi bi-{{ 'pencil-square' if mode == 'edit' else 'plus-circle' }} me-2"></i>
+        {{ 'Edit product' if mode == 'edit' else 'Add new product' }}
+    </h1>
+
+    {% if errors %}
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form method="post"
+                  action="{{ url_for('admin_product_edit', product_id=product.id) if mode == 'edit' else url_for('admin_product_add') }}"
+                  enctype="multipart/form-data" novalidate>
+
+                <div class="mb-3">
+                    <label class="form-label" for="name">Product name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="name" name="name" required maxlength="150"
+                           value="{{ form.get('name','') }}" placeholder="e.g. Wireless Headphones">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="description">Description</label>
+                    <textarea class="form-control" id="description" name="description" rows="4" maxlength="2000"
+                              placeholder="Product description">{{ form.get('description','') }}</textarea>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label class="form-label" for="price">Price ($) <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control" id="price" name="price" required
+                               min="0" step="0.01" value="{{ form.get('price','') }}" placeholder="0.00">
+                        <div class="form-text">Must be a number, 0 or more.</div>
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="form-label" for="stock_quantity">Stock quantity <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control" id="stock_quantity" name="stock_quantity" required
+                               min="0" step="1" value="{{ form.get('stock_quantity','') }}" placeholder="0">
+                        <div class="form-text">Whole number, cannot be negative.</div>
+                    </div>
+                </div>
+
+                <div class="mb-3 mt-3">
+                    <label class="form-label" for="image">Image URL or filename</label>
+                    <input type="text" class="form-control" id="image" name="image" maxlength="500"
+                           value="{{ form.get('image','') }}" placeholder="https://… or image filename (e.g. product.png)">
+                    <div class="form-text">Leave blank to keep current/default image. Supported local images live in <code>static/images</code>.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="image_file">…or upload an image</label>
+                    <input type="file" class="form-control" id="image_file" name="image_file"
+                           accept=".png,.jpg,.jpeg,.gif,.webp,image/png,image/jpeg,image/gif,image/webp">
+                    <div class="form-text">PNG, JPG, GIF or WEBP. Max 4&nbsp;MB.</div>
+                </div>
+
+                {% if mode == 'edit' and product %}
+                <div class="mb-3">
+                    <label class="form-label">Current image</label>
+                    <div><img src="{{ product.image_url }}" alt="current" class="cart-thumb rounded"
+                              onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/placeholder.svg') }}';"></div>
+                </div>
+                {% endif %}
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-success"><i class="bi bi-save me-1"></i>{{ 'Save changes' if mode == 'edit' else 'Add product' }}</button>
+                    <a href="{{ url_for('admin_products') }}" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

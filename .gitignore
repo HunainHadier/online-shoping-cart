@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+
+# SQLite databases (runtime data; nothing sensitive should be committed)
+*.db
+*.sqlite
+*.sqlite3
+instance/*.db
+instance/shopping_cart.db
+
+# Uploaded runtime images (keep placeholder + bundled assets, ignore uploads)
+static/images/uploads/*
+!static/images/uploads/.gitkeep
+
+# Flask / tooling
+.pytest_cache/
+.coverage
+.mypy_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Vercel
+.vercel/
